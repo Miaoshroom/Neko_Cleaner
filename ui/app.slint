@@ -1,0 +1,49 @@
+export component AppWindow inherits Window {
+    title: "一键整理你的桌面喵";
+    width: 400px;
+    height: 280px;
+
+    // 会调
+    callback tidy();
+
+    Rectangle {
+        // 兜底背景色
+        background: #f7f8fb;
+
+        Image {
+            width: parent.width;
+            height: parent.height;
+            source: @image-url("../resources/background.png");
+            image-fit: cover; // 保持比例并裁切到铺满窗口
+        }
+
+        Rectangle {
+            width: 60px;
+            height: 25px;
+
+            // 手动居中
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+
+            // 圆角
+            border-radius: 6px;
+            border-width: 1px;
+            border-color: #9fcdf5;
+            background: touch.pressed ? #94cfff : (touch.has-hover ? #b9ddff : #cdeaff);
+
+            Text {
+                text: "开始喵";
+                color: #174866;
+                font-size: 10px;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+
+            touch := TouchArea {
+                clicked => {
+                    root.tidy();
+                }
+            }
+        }
+    }
+}
